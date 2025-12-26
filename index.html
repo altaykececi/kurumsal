@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>OVIS - İş Süreçlerinizi Tek Platformda Yönetin</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3B82F6",
+                        "primary-hover": "#2563EB",
+                        "background-light": "#FFFFFF",
+                        "surface-light": "#F9FAFB",
+                        "surface-hover": "#F3F4F6",
+                        "text-main": "#111827",
+                        "text-muted": "#6B7280",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                    },
+                    backgroundImage: {
+                        'hero-glow': "radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.08) 0%, rgba(255, 255, 255, 0) 70%)",
+                        'gradient-primary': "linear-gradient(135deg, #3B82F6 0%, #60A5FA 50%, #93C5FD 100%)",
+                    },
+                    boxShadow: {
+                        'glow-primary': '0 0 40px -10px rgba(59, 130, 246, 0.3)',
+                        'glow-card': '0 8px 32px rgba(0, 0, 0, 0.08)',
+                        'card-hover': '0 20px 60px -15px rgba(0, 0, 0, 0.15)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'fade-in': 'fadeIn 0.8s ease-out',
+                        'scale-in': 'scaleIn 0.5s ease-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        scaleIn: {
+                            '0%': { transform: 'scale(0.9)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        }
+                    }
+                },
+            },
+        };
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F9FAFB 100%);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 20px 60px -15px rgba(59, 130, 246, 0.15), 0 0 0 1px rgba(59, 130, 246, 0.1);
+            background: linear-gradient(135deg, #FFFFFF 0%, #F9FAFB 100%);
+        }
+
+        .icon-wrapper {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .product-card:hover .icon-wrapper {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(59, 130, 246, 0.1) 100%);
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 50%, #93C5FD 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .animated-bg {
+            background: radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.06) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(96, 165, 250, 0.06) 0%, transparent 50%);
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        .shimmer {
+            background: linear-gradient(90deg, 
+                rgba(255, 255, 255, 0) 0%, 
+                rgba(255, 255, 255, 0.3) 50%, 
+                rgba(255, 255, 255, 0) 100%);
+            background-size: 1000px 100%;
+            animation: shimmer 3s infinite;
+        }
+
+        .feature-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(59, 130, 246, 0.02) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
+            border-color: rgba(59, 130, 246, 0.3);
+            transform: scale(1.05);
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F9FAFB 100%);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.15);
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+
+        .step-card {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 1.5rem;
+            padding: 2px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(96, 165, 250, 0.1));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .step-card:hover::before {
+            opacity: 1;
+        }
+
+        .integration-logo {
+            filter: grayscale(100%) opacity(0.5);
+            transition: all 0.3s ease;
+        }
+
+        .integration-logo:hover {
+            filter: grayscale(0%) opacity(1);
+            transform: scale(1.1);
+        }
+
+        .faq-item {
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            background: rgba(59, 130, 246, 0.05);
+        }
+    </style>
+</head>
+
+<body
+    class="font-sans text-text-main bg-background-light min-h-screen flex flex-col antialiased selection:bg-primary selection:text-white overflow-x-hidden">
+
+    <!-- Animated Background -->
+    <div class="fixed inset-0 z-0 animated-bg pointer-events-none"></div>
+    <div class="fixed inset-0 z-0 bg-hero-glow pointer-events-none"></div>
+
+    <!-- Navbar -->
+    <header class="fixed top-0 w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <img src="img/aksanlogo.png" class="w-auto h-10" />
+            </div>
+
+            <nav class="hidden lg:flex items-center space-x-10 text-sm font-semibold">
+                <a class="text-text-muted hover:text-blue-600 transition-all duration-200 relative group" href="#">
+                    Ürünler
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-200 group-hover:w-full"></span>
+                </a>
+                <a class="text-text-muted hover:text-blue-600 transition-all duration-200 relative group" href="#">
+                    Demo
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-200 group-hover:w-full"></span>
+                </a>
+                <a class="text-text-muted hover:text-blue-600 transition-all duration-200 relative group" href="#">
+                    Fiyatlandırma
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-200 group-hover:w-full"></span>
+                </a>
+                <a class="text-text-muted hover:text-blue-600 transition-all duration-200 relative group" href="#">
+                    Destek
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-200 group-hover:w-full"></span>
+                </a>
+                <a class="text-text-muted hover:text-blue-600 transition-all duration-200 relative group" href="#">
+                    Blog
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-200 group-hover:w-full"></span>
+                </a>
+            </nav>
+
+            <div class="hidden lg:flex items-center gap-5">
+                <a href="#" class="text-sm font-semibold hover:text-text-main text-text-muted transition-colors duration-200">Giriş Yap</a>
+                <a href="#"
+                    class="relative group bg-gradient-primary text-white text-sm font-bold py-3 px-8 rounded-full transition-all duration-300 shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 hover:scale-105 overflow-hidden">
+                    <span class="relative z-10 flex items-center gap-2">
+                        Başlayın
+                        <span class="material-icons text-lg">arrow_forward</span>
+                    </span>
+                    <span class="absolute inset-0 shimmer opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                </a>
+            </div>
+
+            <button class="lg:hidden text-text-main p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                <span class="material-icons text-2xl">menu</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-32 pb-20 px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-7xl mx-auto">
+
+            <!-- Hero Section -->
+            <div class="text-center mb-32 relative">
+                <!-- Floating Orbs -->
+                <div class="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/8 rounded-full blur-[120px] animate-pulse-slow pointer-events-none"></div>
+                <div class="absolute top-20 right-1/4 w-80 h-80 bg-blue-500/8 rounded-full blur-[100px] animate-float pointer-events-none"></div>
+                
+                <div class="relative z-10">
+                    <div class="inline-block mb-6 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20">
+                        <span class="text-blue-600 text-sm font-semibold">✨ Yeni Nesil İş Yönetim Platformu</span>
+                    </div>
+                    
+                    <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-text-main mb-8 leading-[1.1] tracking-tight">
+                        İşinizin dijital gücü<br />
+                        <span class="gradient-text">OVIS ile başlar</span>
+                    </h1>
+                    
+                    <p class="text-lg sm:text-xl md:text-2xl text-text-muted mb-12 max-w-3xl mx-auto font-light leading-relaxed">
+                        ERP, CRM, Ön Muhasebe ve Şantiye Yönetimi çözümleriyle<br />
+                        iş süreçlerinizi tek platformda yönetin.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                        <a href="#"
+                            class="group relative bg-gradient-primary text-white font-bold py-4 px-10 rounded-full transition-all duration-300 shadow-[0_0_30px_rgba(59,130,246,0.3)] hover:shadow-[0_0_50px_rgba(59,130,246,0.5)] hover:scale-105 overflow-hidden">
+                            <span class="relative z-10 flex items-center gap-3">
+                                Ücretsiz Deneyin
+                                <span class="material-icons group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </span>
+                            <span class="absolute inset-0 shimmer opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                        </a>
+                        <a href="#"
+                            class="group border-2 border-gray-300 hover:border-primary text-text-main font-bold py-4 px-10 rounded-full transition-all duration-300 hover:bg-gray-50">
+                            <span class="flex items-center gap-3">
+                                <span class="material-icons">play_circle</span>
+                                Demo İzle
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Categories Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mb-24">
+                
+                <!-- OVIS ERP -->
+                <div class="product-card p-6 rounded-3xl cursor-pointer relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-bl-full -mr-12 -mt-12 transition-all duration-500 group-hover:bg-blue-500/10 group-hover:scale-150"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="icon-wrapper w-16 h-16 rounded-2xl flex items-center justify-center mb-6 transition-all duration-300 bg-blue-500/10 border-blue-500/20">
+                            <span class="material-symbols-outlined text-blue-500 text-3xl">desktop_windows</span>
+                        </div>
+                        
+                        <h3 class="text-text-main font-bold text-xl mb-3 group-hover:text-blue-500 transition-colors duration-300">
+                            OVIS ERP
+                        </h3>
+                        <p class="text-text-muted text-sm leading-relaxed mb-4">
+                            Tüm iş süreçlerinizi tek platformda yönetin. Stok, satış, satın alma ve daha fazlası.
+                        </p>
+                        
+                        <div class="flex items-center text-blue-500 text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <span>Detayları Gör</span>
+                            <span class="material-icons text-lg ml-2">arrow_forward</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OVIS CRM -->
+                <div class="product-card p-6 rounded-3xl cursor-pointer relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-bl-full -mr-12 -mt-12 transition-all duration-500 group-hover:bg-blue-500/10 group-hover:scale-150"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="icon-wrapper w-16 h-16 rounded-2xl flex items-center justify-center mb-6 transition-all duration-300 bg-blue-500/10 border-blue-500/20">
+                            <span class="material-symbols-outlined text-blue-500 text-3xl">people</span>
+                        </div>
+                        
+                        <h3 class="text-text-main font-bold text-xl mb-3 group-hover:text-blue-500 transition-colors duration-300">
+                            OVIS CRM
+                        </h3>
+                        <p class="text-text-muted text-sm leading-relaxed mb-4">
+                            Müşteri ilişkileri yönetimi ile satış süreçlerinizi optimize edin ve müşteri memnuniyetini artırın.
+                        </p>
+                        
+                        <div class="flex items-center text-blue-500 text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <span>Detayları Gör</span>
+                            <span class="material-icons text-lg ml-2">arrow_forward</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OVIS ÖN MUHASEBE -->
+                <div class="product-card p-6 rounded-3xl cursor-pointer relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/5 rounded-bl-full -mr-12 -mt-12 transition-all duration-500 group-hover:bg-purple-500/10 group-hover:scale-150"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="icon-wrapper w-16 h-16 rounded-2xl flex items-center justify-center mb-6 transition-all duration-300 bg-purple-500/10 border-purple-500/20">
+                            <span class="material-symbols-outlined text-purple-500 text-3xl">analytics</span>
+                        </div>
+                        
+                        <h3 class="text-text-main font-bold text-xl mb-3 group-hover:text-purple-500 transition-colors duration-300">
+                            OVIS ÖN MUHASEBE
+                        </h3>
+                        <p class="text-text-muted text-sm leading-relaxed mb-4">
+                            Günlük finans takibi, fatura yönetimi ve muhasebe işlemlerinizi kolaylaştırın.
+                        </p>
+                        
+                        <div class="flex items-center text-purple-500 text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <span>Detayları Gör</span>
+                            <span class="material-icons text-lg ml-2">arrow_forward</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OVIS ŞANTİYE YÖNETİMİ -->
+                <div class="product-card p-6 rounded-3xl cursor-pointer relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-green-500/5 rounded-bl-full -mr-12 -mt-12 transition-all duration-500 group-hover:bg-green-500/10 group-hover:scale-150"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="icon-wrapper w-16 h-16 rounded-2xl flex items-center justify-center mb-6 transition-all duration-300 bg-green-500/10 border-green-500/20">
+                            <span class="material-symbols-outlined text-green-500 text-3xl">construction</span>
+                        </div>
+                        
+                        <h3 class="text-text-main font-bold text-xl mb-3 group-hover:text-green-500 transition-colors duration-300">
+                            OVIS ŞANTİYE YÖNETİMİ
+                        </h3>
+                        <p class="text-text-muted text-sm leading-relaxed mb-4">
+                            Şantiye süreç kontrolü, iş takibi ve proje yönetimi ile inşaat süreçlerinizi optimize edin.
+                        </p>
+                        
+                        <div class="flex items-center text-green-500 text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <span>Detayları Gör</span>
+                            <span class="material-icons text-lg ml-2">arrow_forward</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Features Section -->
+            <div class="mb-32 relative">
+                <div class="text-center mb-16">
+                    <div class="inline-block mb-4 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20">
+                        <span class="text-blue-600 text-sm font-semibold">💡 Güçlü Özellikler</span>
+                    </div>
+                    <h2 class="text-4xl sm:text-5xl md:text-6xl font-black text-text-main mb-6">
+                        İşinizi <span class="gradient-text">kolaylaştıran</span> özellikler
+                    </h2>
+                    <p class="text-lg text-text-muted max-w-2xl mx-auto">
+                        Modern teknoloji ile donatılmış özelliklerle iş süreçlerinizi optimize edin
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="feature-card p-8 rounded-2xl bg-white border border-gray-200 shadow-sm">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mb-6 shadow-lg shadow-blue-500/30">
+                            <span class="material-symbols-outlined text-white text-2xl">speed</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-text-main mb-3">Yüksek Performans</h3>
+                        <p class="text-text-muted leading-relaxed">
+                            Bulut tabanlı altyapı ile 7/24 kesintisiz hizmet ve yüksek hız garantisi
+                        </p>
+                    </div>
+
+                    <div class="feature-card p-8 rounded-2xl bg-white border border-gray-200 shadow-sm">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mb-6 shadow-lg shadow-purple-500/30">
+                            <span class="material-symbols-outlined text-white text-2xl">security</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-text-main mb-3">Güvenli Altyapı</h3>
+                        <p class="text-text-muted leading-relaxed">
+                            Banka seviyesi şifreleme ve güvenlik protokolleri ile verileriniz korunur
+                        </p>
+                    </div>
+
+                    <div class="feature-card p-8 rounded-2xl bg-white border border-gray-200 shadow-sm">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center mb-6 shadow-lg shadow-green-500/30">
+                            <span class="material-symbols-outlined text-white text-2xl">devices</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-text-main mb-3">Çoklu Platform</h3>
+                        <p class="text-text-muted leading-relaxed">
+                            Masaüstü, tablet ve mobil cihazlardan erişim imkanı ile her yerden yönetim
+                        </p>
+                    </div>
+
+                    <div class="feature-card p-8 rounded-2xl bg-white border border-gray-200 shadow-sm">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center mb-6 shadow-lg shadow-orange-500/30">
+                            <span class="material-symbols-outlined text-white text-2xl">sync</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-text-main mb-3">Gerçek Zamanlı Senkronizasyon</h3>
+                        <p class="text-text-muted leading-relaxed">
+                            Tüm cihazlarda anlık güncelleme ile her zaman güncel verilerle çalışın
+                        </p>
+                    </div>
+
+                    <div class="feature-card p-8 rounded-2xl bg-white border border-gray-200 shadow-sm">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-pink-500 to-pink-600 flex items-center justify-center mb-6 shadow-lg shadow-pink-500/30">
+                            <span class="material-symbols-outlined text-white text-2xl">bar_chart</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-text-main mb-3">Detaylı Raporlama</h3>
+                        <p class="text-text-muted leading-relaxed">
+                            Özelleştirilebilir raporlar ve dashboardlar ile işinizi analiz edin
+                        </p>
+                    </div>
+
+                    <div class="feature-card p-8 rounded-2xl bg-white border border-gray-200 shadow-sm">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center mb-6 shadow-lg shadow-indigo-500/30">
+                            <span class="material-symbols-outlined text-white text-2xl">support_agent</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-text-main mb-3">7/24 Destek</h3>
+                        <p class="text-text-muted leading-relaxed">
+                            Uzman destek ekibimiz her zaman yanınızda, sorularınızı anında yanıtlıyoruz
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="mb-32 relative">
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 via-blue-500 to-indigo-600 p-12 shadow-2xl">
+                    <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.05"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="text-center mb-12">
+                            <h2 class="text-4xl sm:text-5xl font-black text-white mb-4">
+                                Binlerce şirket <span class="text-blue-100">OVIS'e güveniyor</span>
+                            </h2>
+                            <p class="text-blue-100 text-lg max-w-2xl mx-auto">
+                                Türkiye'nin önde gelen şirketleri iş süreçlerini OVIS ile yönetiyor
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                            <div class="stat-card p-6 rounded-2xl text-center backdrop-blur-sm bg-white/10">
+                                <div class="text-4xl md:text-5xl font-black text-white mb-2">10K+</div>
+                                <div class="text-blue-100 text-sm font-semibold">Aktif Kullanıcı</div>
+                            </div>
+                            <div class="stat-card p-6 rounded-2xl text-center backdrop-blur-sm bg-white/10">
+                                <div class="text-4xl md:text-5xl font-black text-white mb-2">500+</div>
+                                <div class="text-blue-100 text-sm font-semibold">Şirket</div>
+                            </div>
+                            <div class="stat-card p-6 rounded-2xl text-center backdrop-blur-sm bg-white/10">
+                                <div class="text-4xl md:text-5xl font-black text-white mb-2">99.9%</div>
+                                <div class="text-blue-100 text-sm font-semibold">Uptime</div>
+                            </div>
+                            <div class="stat-card p-6 rounded-2xl text-center backdrop-blur-sm bg-white/10">
+                                <div class="text-4xl md:text-5xl font-black text-white mb-2">24/7</div>
+                                <div class="text-blue-100 text-sm font-semibold">Destek</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How It Works Section -->
+            <div class="mb-32 relative">
+                <div class="text-center mb-16">
+                    <div class="inline-block mb-4 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20">
+                        <span class="text-green-600 text-sm font-semibold">🚀 Nasıl Çalışır?</span>
+                    </div>
+                    <h2 class="text-4xl sm:text-5xl md:text-6xl font-black text-text-main mb-6">
+                        <span class="gradient-text">3 adımda</span> başlayın
+                    </h2>
+                    <p class="text-lg text-text-muted max-w-2xl mx-auto">
+                        OVIS'i kullanmaya başlamak çok kolay. Sadece birkaç dakika içinde hazırsınız
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                    <!-- Connection Line -->
+                    <div class="hidden md:block absolute top-24 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-200 via-blue-300 to-blue-200"></div>
+                    
+                    <div class="step-card relative">
+                        <div class="relative z-10 bg-white p-8 rounded-2xl border-2 border-gray-200 shadow-lg">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mb-6 mx-auto shadow-lg shadow-blue-500/30">
+                                <span class="text-white text-2xl font-black">1</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-text-main mb-4 text-center">Hesap Oluşturun</h3>
+                            <p class="text-text-muted text-center leading-relaxed">
+                                Ücretsiz deneme hesabınızı oluşturun. Kredi kartı gerektirmez, sadece birkaç dakika sürer.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card relative">
+                        <div class="relative z-10 bg-white p-8 rounded-2xl border-2 border-gray-200 shadow-lg">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mb-6 mx-auto shadow-lg shadow-purple-500/30">
+                                <span class="text-white text-2xl font-black">2</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-text-main mb-4 text-center">Verilerinizi Ekleyin</h3>
+                            <p class="text-text-muted text-center leading-relaxed">
+                                Kolay import araçları ile mevcut verilerinizi hızlıca sisteme aktarın veya sıfırdan başlayın.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step-card relative">
+                        <div class="relative z-10 bg-white p-8 rounded-2xl border-2 border-gray-200 shadow-lg">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center mb-6 mx-auto shadow-lg shadow-green-500/30">
+                                <span class="text-white text-2xl font-black">3</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-text-main mb-4 text-center">Yönetmeye Başlayın</h3>
+                            <p class="text-text-muted text-center leading-relaxed">
+                                İş süreçlerinizi tek platformdan yönetmeye başlayın. Ekip eğitimleri ve destek dahil her şey.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonials Section -->
+            <div class="mb-32 relative">
+                <div class="text-center mb-16">
+                    <div class="inline-block mb-4 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/20">
+                        <span class="text-purple-600 text-sm font-semibold">⭐ Müşteri Yorumları</span>
+                    </div>
+                    <h2 class="text-4xl sm:text-5xl md:text-6xl font-black text-text-main mb-6">
+                        Müşterilerimiz <span class="gradient-text">ne diyor?</span>
+                    </h2>
+                    <p class="text-lg text-text-muted max-w-2xl mx-auto">
+                        Binlerce memnun müşterimizin deneyimlerini keşfedin
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="testimonial-card p-8 rounded-2xl">
+                        <div class="flex items-center gap-1 mb-4">
+                            <span class="material-icons text-yellow-400 text-xl">star</span>
+                            <span class="material-icons text-yellow-400 text-xl">star</span>
+                            <span class="material-icons text-yellow-400 text-xl">star</span>
+                            <span class="material-icons text-yellow-400 text-xl">star</span>
+                            <span class="material-icons text-yellow-400 text-xl">star</span>
+                        </div>
+                        <p class="text-text-muted mb-6 leading-relaxed">
+                            "OVIS sayesinde iş süreçlerimizi %40 daha verimli hale getirdik. Özellikle stok yönetimi modülü harika çalışıyor."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold">
+                                MA
+                            </div>
+                            <div>
+                                <div class="font-bold text-text-main">Mehmet Aydın</div>
+                                <div class="text-sm text-text-muted">CEO, Teknoloji A.Ş.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card p-8 rounded-2xl">
+                        <div class="flex items-center gap-1 mb-4">
+                            <span class="material-icons text-yellow-400 text-xl">star</span>
+                            <span class="material-icons text-yellow-400 text-xl">star</span>
+                            <span class="material-icons text-yellow-400 text-xl">star</span>
+                            <span class="material-icons text-yellow-400 text-xl">star</span>
+                            <span class="material-icons text-yellow-400 text-xl">star</span>
+                        </div>
+                        <p class="text-text-muted mb-6 leading-relaxed">
+                            "CRM modülü ile müşteri ilişkilerimizi çok daha profesyonel yönetiyoruz. Satışlarımız %25 arttı."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white font-bold">
+                                AK
+                            </div>
+                            <div>
+                                <div class="font-bold text-text-main">Ayşe Kaya</div>
+                                <div class="text-sm text-text-muted">Satış Müdürü, İnşaat Ltd.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card p-8 rounded-2xl">
+                        <div class="flex items-center gap-1 mb-4">
+                            <span class="material-icons text-yellow-400 text-xl">star</span>
+                            <span class="material-icons text-yellow-400 text-xl">star</span>
+                            <span class="material-icons text-yellow-400 text-xl">star</span>
+                            <span class="material-icons text-yellow-400 text-xl">star</span>
+                            <span class="material-icons text-yellow-400 text-xl">star</span>
+                        </div>
+                        <p class="text-text-muted mb-6 leading-relaxed">
+                            "Şantiye yönetim modülü inşaat projelerimizde gerçekten fark yarattı. İş takibi artık çok daha kolay."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center text-white font-bold">
+                                CY
+                            </div>
+                            <div>
+                                <div class="font-bold text-text-main">Can Yılmaz</div>
+                                <div class="text-sm text-text-muted">Proje Müdürü, Yapı Grup</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Integrations Section -->
+            <div class="mb-32 relative">
+                <div class="text-center mb-16">
+                    <div class="inline-block mb-4 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20">
+                        <span class="text-indigo-600 text-sm font-semibold">🔌 Entegrasyonlar</span>
+                    </div>
+                    <h2 class="text-4xl sm:text-5xl md:text-6xl font-black text-text-main mb-6">
+                        Popüler araçlarla <span class="gradient-text">entegre</span>
+                    </h2>
+                    <p class="text-lg text-text-muted max-w-2xl mx-auto">
+                        Mevcut araçlarınızla sorunsuz çalışın. 100+ entegrasyon seçeneği
+                    </p>
+                </div>
+
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-gray-50 to-white border border-gray-200 p-12">
+                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center">
+                        <div class="integration-logo flex items-center justify-center p-4">
+                            <div class="w-20 h-20 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-sm">
+                                E-FATURA
+                            </div>
+                        </div>
+                        <div class="integration-logo flex items-center justify-center p-4">
+                            <div class="w-20 h-20 rounded-xl bg-green-100 flex items-center justify-center text-green-600 font-bold text-sm">
+                                E-ARŞİV
+                            </div>
+                        </div>
+                        <div class="integration-logo flex items-center justify-center p-4">
+                            <div class="w-20 h-20 rounded-xl bg-purple-100 flex items-center justify-center text-purple-600 font-bold text-sm">
+                                BANKA
+                            </div>
+                        </div>
+                        <div class="integration-logo flex items-center justify-center p-4">
+                            <div class="w-20 h-20 rounded-xl bg-orange-100 flex items-center justify-center text-orange-600 font-bold text-sm">
+                                KARGO
+                            </div>
+                        </div>
+                        <div class="integration-logo flex items-center justify-center p-4">
+                            <div class="w-20 h-20 rounded-xl bg-pink-100 flex items-center justify-center text-pink-600 font-bold text-sm">
+                                SMS
+                            </div>
+                        </div>
+                        <div class="integration-logo flex items-center justify-center p-4">
+                            <div class="w-20 h-20 rounded-xl bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold text-sm">
+                                EMAIL
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="mb-32 relative">
+                <div class="text-center mb-16">
+                    <div class="inline-block mb-4 px-4 py-2 rounded-full bg-orange-500/10 border border-orange-500/20">
+                        <span class="text-orange-600 text-sm font-semibold">❓ Sık Sorulan Sorular</span>
+                    </div>
+                    <h2 class="text-4xl sm:text-5xl md:text-6xl font-black text-text-main mb-6">
+                        Merak ettikleriniz
+                    </h2>
+                    <p class="text-lg text-text-muted max-w-2xl mx-auto">
+                        En çok sorulan soruların yanıtlarını burada bulabilirsiniz
+                    </p>
+                </div>
+
+                <div class="max-w-3xl mx-auto space-y-4">
+                    <div class="faq-item p-6 rounded-2xl bg-white border border-gray-200 shadow-sm cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-bold text-text-main">OVIS'i nasıl kullanmaya başlayabilirim?</h3>
+                            <span class="material-icons text-text-muted">expand_more</span>
+                        </div>
+                        <p class="text-text-muted mt-4 leading-relaxed">
+                            Ücretsiz deneme hesabı oluşturarak hemen başlayabilirsiniz. Kredi kartı gerektirmez ve 30 gün boyunca tüm özelliklere erişebilirsiniz.
+                        </p>
+                    </div>
+
+                    <div class="faq-item p-6 rounded-2xl bg-white border border-gray-200 shadow-sm cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-bold text-text-main">Verilerim güvende mi?</h3>
+                            <span class="material-icons text-text-muted">expand_more</span>
+                        </div>
+                        <p class="text-text-muted mt-4 leading-relaxed">
+                            Evet, verileriniz banka seviyesi şifreleme ile korunur. Düzenli yedekleme ve %99.9 uptime garantisi ile verileriniz her zaman güvende.
+                        </p>
+                    </div>
+
+                    <div class="faq-item p-6 rounded-2xl bg-white border border-gray-200 shadow-sm cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-bold text-text-main">Mevcut sistemimden veri aktarabilir miyim?</h3>
+                            <span class="material-icons text-text-muted">expand_more</span>
+                        </div>
+                        <p class="text-text-muted mt-4 leading-relaxed">
+                            Evet, Excel, CSV ve diğer popüler formatlardan veri aktarımı yapabilirsiniz. Ücretsiz veri aktarım desteği de sunuyoruz.
+                        </p>
+                    </div>
+
+                    <div class="faq-item p-6 rounded-2xl bg-white border border-gray-200 shadow-sm cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-bold text-text-main">Mobil uygulama var mı?</h3>
+                            <span class="material-icons text-text-muted">expand_more</span>
+                        </div>
+                        <p class="text-text-muted mt-4 leading-relaxed">
+                            Evet, iOS ve Android için native mobil uygulamalarımız mevcut. Ayrıca tüm cihazlardan web tarayıcısı üzerinden de erişebilirsiniz.
+                        </p>
+                    </div>
+
+                    <div class="faq-item p-6 rounded-2xl bg-white border border-gray-200 shadow-sm cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-bold text-text-main">Destek nasıl sağlanıyor?</h3>
+                            <span class="material-icons text-text-muted">expand_more</span>
+                        </div>
+                        <p class="text-text-muted mt-4 leading-relaxed">
+                            7/24 canlı destek, e-posta desteği ve kapsamlı dokümantasyon sunuyoruz. Ayrıca ücretsiz ekip eğitimleri de dahil.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="relative overflow-hidden rounded-3xl border border-gray-200 bg-gradient-to-br from-surface-light to-white shadow-lg">
+                <div class="absolute inset-0 bg-gradient-to-r from-blue-500/5 via-transparent to-blue-400/5"></div>
+                <div class="absolute inset-0 shimmer opacity-10"></div>
+                
+                <div class="relative z-10 text-center py-20 px-6">
+                    <div class="inline-block mb-6 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20">
+                        <span class="text-blue-600 text-sm font-semibold">🚀 Hemen Başlayın</span>
+                    </div>
+                    
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-text-main mb-6">
+                        Farkı deneyimlemeye hazır mısınız?
+                    </h2>
+                    <p class="text-lg sm:text-xl text-text-muted mb-10 max-w-2xl mx-auto leading-relaxed">
+                        30 günlük ücretsiz deneme ile OVIS'in iş süreçlerinizi nasıl dönüştüreceğini keşfedin.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="#"
+                            class="group relative bg-gradient-primary text-white font-bold py-4 px-10 rounded-full transition-all duration-300 shadow-[0_0_30px_rgba(59,130,246,0.3)] hover:shadow-[0_0_50px_rgba(59,130,246,0.5)] hover:scale-105 overflow-hidden">
+                            <span class="relative z-10 flex items-center gap-3">
+                                30 Günlük Ücretsiz Deneme
+                                <span class="material-icons group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </span>
+                            <span class="absolute inset-0 shimmer opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                        </a>
+                        <a href="#"
+                            class="border-2 border-gray-300 hover:border-blue-500 text-text-main font-bold py-4 px-10 rounded-full transition-all duration-300 hover:bg-gray-50">
+                            İletişime Geç
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative mt-24 bg-gray-50 border-t border-gray-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="text-blue-600">
+                            <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                            </svg>
+                        </div>
+                        <span class="text-text-main text-xl font-black">OVIS</span>
+                    </div>
+                    <p class="text-text-muted text-sm leading-relaxed">
+                        İş süreçlerinizi tek platformda yönetin.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-text-main font-bold mb-4">Ürünler</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-text-muted hover:text-blue-600 transition-colors">OVIS ERP</a></li>
+                        <li><a href="#" class="text-text-muted hover:text-blue-600 transition-colors">OVIS CRM</a></li>
+                        <li><a href="#" class="text-text-muted hover:text-blue-600 transition-colors">Ön Muhasebe</a></li>
+                        <li><a href="#" class="text-text-muted hover:text-blue-600 transition-colors">Şantiye Yönetimi</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-text-main font-bold mb-4">Şirket</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-text-muted hover:text-blue-600 transition-colors">Hakkımızda</a></li>
+                        <li><a href="#" class="text-text-muted hover:text-blue-600 transition-colors">Blog</a></li>
+                        <li><a href="#" class="text-text-muted hover:text-blue-600 transition-colors">Kariyer</a></li>
+                        <li><a href="#" class="text-text-muted hover:text-blue-600 transition-colors">İletişim</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-text-main font-bold mb-4">Destek</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-text-muted hover:text-blue-600 transition-colors">Yardım Merkezi</a></li>
+                        <li><a href="#" class="text-text-muted hover:text-blue-600 transition-colors">Dokümantasyon</a></li>
+                        <li><a href="#" class="text-text-muted hover:text-blue-600 transition-colors">Gizlilik Politikası</a></li>
+                        <li><a href="#" class="text-text-muted hover:text-blue-600 transition-colors">Kullanım Şartları</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-200 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-text-muted/70 text-center sm:text-left">
+                    © 2024 OVIS. Tüm hakları saklıdır.
+                </p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-text-muted hover:text-blue-600 transition-colors">
+                        <span class="material-icons">facebook</span>
+                    </a>
+                    <a href="#" class="text-text-muted hover:text-blue-600 transition-colors">
+                        <span class="material-icons">twitter</span>
+                    </a>
+                    <a href="#" class="text-text-muted hover:text-blue-600 transition-colors">
+                        <span class="material-icons">linkedin</span>
+                    </a>
+                    <a href="#" class="text-text-muted hover:text-blue-600 transition-colors">
+                        <span class="material-icons">instagram</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

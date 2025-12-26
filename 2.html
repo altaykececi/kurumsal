@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aksan Yazılım - Tek Platform, Tam Kontrol</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b6cee",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "surface-dark": "#151b28",
+                        "surface-dark-lighter": "#1e2433",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem", 
+                        "xl": "2rem",
+                        "2xl": "3rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        "glow": "0 0 40px -10px rgba(43, 108, 238, 0.3)",
+                        "glass": "0 8px 32px 0 rgba(0, 0, 0, 0.3)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for dashboard mock */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .glass-panel {
+            background: rgba(30, 36, 51, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .dashboard-gradient-text {
+            background: linear-gradient(to right, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white overflow-x-hidden transition-colors duration-300">
+<!-- Navbar -->
+<nav class="sticky top-0 z-50 w-full border-b border-white/5 bg-background-dark/80 backdrop-blur-md">
+<div class="max-w-[1280px] mx-auto px-6 h-20 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="text-primary">
+<span class="material-symbols-outlined text-3xl">grid_view</span>
+</div>
+<h2 class="text-white text-xl font-bold tracking-tight">Aksan Yazılım</h2>
+</div>
+<div class="hidden md:flex items-center gap-10">
+<a class="text-slate-300 hover:text-white text-sm font-medium transition-colors" href="#">Ürünler</a>
+<a class="text-slate-300 hover:text-white text-sm font-medium transition-colors" href="#">Çözümler</a>
+<a class="text-slate-300 hover:text-white text-sm font-medium transition-colors" href="#">Kurumsal</a>
+<a class="text-slate-300 hover:text-white text-sm font-medium transition-colors" href="#">Fiyatlandırma</a>
+</div>
+<div class="flex gap-4">
+<button class="hidden sm:flex items-center justify-center rounded-full h-10 px-6 text-white text-sm font-bold transition-all hover:text-primary">
+                    Giriş Yap
+                </button>
+<button class="flex items-center justify-center rounded-full h-10 px-6 bg-primary hover:bg-blue-600 text-white text-sm font-bold shadow-glow transition-all">
+                    Hemen Başlayın
+                </button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative pt-20 pb-32 lg:pt-32 lg:pb-40 overflow-hidden">
+<!-- Ambient Glow Effects -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-primary/10 blur-[120px] rounded-full pointer-events-none"></div>
+<div class="absolute bottom-0 right-0 w-[800px] h-[800px] bg-purple-900/10 blur-[130px] rounded-full pointer-events-none"></div>
+<div class="container mx-auto px-4 relative z-10 flex flex-col items-center text-center">
+<!-- Badge -->
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-8 animate-fade-in-up">
+<span class="flex h-2 w-2 rounded-full bg-green-500 animate-pulse"></span>
+<span class="text-xs font-medium text-slate-300 tracking-wide uppercase">Yeni Versiyon Yayında</span>
+</div>
+<!-- Headlines -->
+<h1 class="max-w-4xl text-5xl md:text-7xl font-black text-white tracking-tight leading-[1.1] mb-6 drop-shadow-sm">
+                Tek Platform. <br/>
+<span class="dashboard-gradient-text">Tam Kontrol.</span>
+</h1>
+<p class="max-w-2xl text-lg md:text-xl text-slate-400 font-light leading-relaxed mb-10">
+                Modern işletmeler için birleşik CRM ve ERP çözümleri. En sezgisel platformla tüm operasyonlarınızı sadeleştirin.
+            </p>
+<!-- CTA Buttons -->
+<div class="flex flex-wrap justify-center gap-4 mb-20">
+<button class="flex h-14 min-w-[180px] items-center justify-center rounded-full bg-primary hover:bg-blue-600 text-white text-base font-bold shadow-glow hover:scale-105 transition-all duration-300">
+                    Denemeyi Başlat
+                </button>
+<button class="flex h-14 min-w-[180px] items-center justify-center rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-white text-base font-bold backdrop-blur-sm transition-all duration-300 group">
+<span class="mr-2">Demoyu İzle</span>
+<span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">play_circle</span>
+</button>
+</div>
+<!-- Dashboard Mockup Container -->
+<div class="relative w-full max-w-[1100px] mx-auto perspective-[2000px]">
+<!-- Floating Card: Revenue (Left) -->
+<div class="hidden lg:flex absolute -left-12 top-20 z-20 flex-col gap-2 rounded-xl p-5 glass-panel min-w-[200px] shadow-glass animate-[float_6s_ease-in-out_infinite]">
+<div class="flex items-center gap-3 mb-2">
+<div class="p-2 rounded-lg bg-green-500/20 text-green-400">
+<span class="material-symbols-outlined text-xl">trending_up</span>
+</div>
+<span class="text-sm text-slate-400 font-medium">Ciro Büyümesi</span>
+</div>
+<div class="flex items-end gap-2">
+<span class="text-3xl font-bold text-white tracking-tight">+24%</span>
+<span class="text-xs text-green-400 font-medium mb-1">Bu hafta +%15</span>
+</div>
+<!-- Mini chart representation -->
+<div class="h-10 w-full mt-2 flex items-end gap-1 opacity-80">
+<div class="w-1/6 bg-green-500/30 h-[40%] rounded-sm"></div>
+<div class="w-1/6 bg-green-500/30 h-[60%] rounded-sm"></div>
+<div class="w-1/6 bg-green-500/30 h-[30%] rounded-sm"></div>
+<div class="w-1/6 bg-green-500/30 h-[80%] rounded-sm"></div>
+<div class="w-1/6 bg-green-500/30 h-[50%] rounded-sm"></div>
+<div class="w-1/6 bg-green-500 h-[90%] rounded-sm shadow-[0_0_10px_rgba(34,197,94,0.5)]"></div>
+</div>
+</div>
+<!-- Floating Card: Active Users (Right Bottom) -->
+<div class="hidden lg:flex absolute -right-8 bottom-32 z-20 flex-col gap-3 rounded-xl p-5 glass-panel min-w-[240px] shadow-glass animate-[float_7s_ease-in-out_infinite_1s]">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-slate-400 text-sm font-medium">Aktif Kullanıcılar</p>
+<p class="text-white text-2xl font-bold mt-1">12,408</p>
+</div>
+<div class="flex -space-x-2">
+<img alt="User Avatar" class="w-8 h-8 rounded-full border-2 border-surface-dark bg-slate-700" data-alt="User profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs2VCpXsOPNgEZie1pdBd3Jj9ibBzZK3VK1u_-j4ad0ofMO2MgRc0xP5lEJkfJNPNXdcO4vSyqQmzrgE5-9MT4tckHf4h-Acmdmkubvfb9apYbLzTQY75BJ6EkTpH8pLfpezKjR7zpZID-9BOfWcQg7q2aAUFMURZZLokfbWpcKl0Fx0cJ94J3HXO2YbJV11io8JCnxkTtOYFXGlX2JYVqB6S77cHs34iKedvhqk-kRTgBYzXU36-_CKgZhSjEQTHQlc3GC857tkFs"/>
+<img alt="User Avatar" class="w-8 h-8 rounded-full border-2 border-surface-dark bg-slate-700" data-alt="User profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbAWg5liEFsgZvRuOYq2Aht1uGNgq159ZaLVOZRPxeTCRg-4CoLtstXLqicPZLKqO68EKVFcc24XnDnrzcq5L3E4NhUz2FBhgpaEMNNA1ziN50JabLxyNSk5tKwbDhKAprla1AQqxz6vAB--SsBLnZzeUUxrOATXHu6J1emqfyavFgAxWei8FOer2H3pWK-HERoVj187F5TSnRZhzp9jVUyn_8Ln5Ilg7HMeDh2HpdbDieziuQDHYENpqp2b4cCbk03bb4LZaRN4ki"/>
+<div class="w-8 h-8 rounded-full border-2 border-surface-dark bg-surface-dark-lighter flex items-center justify-center text-[10px] text-white font-bold">+5k</div>
+</div>
+</div>
+<div class="w-full bg-white/10 rounded-full h-1.5 mt-1 overflow-hidden">
+<div class="bg-primary h-1.5 rounded-full w-[75%]"></div>
+</div>
+<p class="text-xs text-slate-400 text-right">Hedefe ulaşıldı</p>
+</div>
+<!-- Main Dashboard Interface -->
+<div class="bg-surface-dark rounded-xl border border-white/10 shadow-2xl overflow-hidden backdrop-blur-sm relative group transform transition-transform duration-700 hover:scale-[1.01]">
+<!-- Window Controls -->
+<div class="h-12 bg-surface-dark-lighter border-b border-white/5 flex items-center px-4 justify-between">
+<div class="flex gap-2">
+<div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+<div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+</div>
+<div class="flex h-8 w-1/3 bg-black/20 rounded-md items-center px-3 border border-white/5">
+<span class="material-symbols-outlined text-slate-500 text-sm mr-2">lock</span>
+<span class="text-slate-500 text-xs">panel.aksanyazilim.com</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400 text-sm">notifications</span>
+<div class="h-6 w-6 rounded-full bg-gradient-to-tr from-primary to-purple-500" data-alt="User profile gradient placeholder"></div>
+</div>
+</div>
+<!-- App Content -->
+<div class="flex h-[550px]">
+<!-- Sidebar -->
+<div class="w-16 md:w-64 border-r border-white/5 bg-surface-dark-lighter/50 flex flex-col justify-between py-6">
+<div class="flex flex-col gap-1 px-3">
+<div class="flex items-center gap-3 px-3 py-2 bg-primary/10 text-primary rounded-lg mb-4 cursor-pointer">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="hidden md:inline text-sm font-medium">Dashboard</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-white hover:bg-white/5 rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined">analytics</span>
+<span class="hidden md:inline text-sm font-medium">Analytics</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-white hover:bg-white/5 rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined">people</span>
+<span class="hidden md:inline text-sm font-medium">Customers</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-white hover:bg-white/5 rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="hidden md:inline text-sm font-medium">Inventory</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-white hover:bg-white/5 rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="hidden md:inline text-sm font-medium">Invoices</span>
+</div>
+</div>
+<div class="px-3">
+<div class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:text-white rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">settings</span>
+<span class="hidden md:inline text-sm font-medium">Settings</span>
+</div>
+</div>
+</div>
+<!-- Main Canvas -->
+<div class="flex-1 p-6 md:p-8 overflow-y-auto no-scrollbar bg-[#111318]">
+<!-- Header Area -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h3 class="text-white text-2xl font-bold">Genel Bakış</h3>
+<p class="text-slate-400 text-sm mt-1">Tekrar hoş geldiniz. Bugün neler oluyor, birlikte bakalım.</p>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-sm text-white transition-colors">
+<span class="material-symbols-outlined text-sm">download</span>
+                                    Raporu Dışa Aktar
+                                </button>
+</div>
+<!-- Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<!-- Big Chart Card -->
+<div class="md:col-span-2 bg-surface-dark border border-white/5 rounded-xl p-6 relative overflow-hidden group/chart">
+<div class="flex justify-between items-center mb-6">
+<h4 class="text-white font-medium">Toplam Ciro</h4>
+<div class="flex gap-2">
+<span class="text-xs text-white bg-white/10 px-2 py-1 rounded">12M</span>
+<span class="text-xs text-slate-400 px-2 py-1">30G</span>
+</div>
+</div>
+<!-- CSS Chart Approximation -->
+<div class="relative h-48 w-full flex items-end justify-between gap-2 px-2">
+<!-- Grid lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="w-full h-px bg-white/5"></div>
+<div class="w-full h-px bg-white/5"></div>
+<div class="w-full h-px bg-white/5"></div>
+<div class="w-full h-px bg-white/5"></div>
+</div>
+<!-- Bars -->
+<div class="w-full h-[40%] bg-primary/20 hover:bg-primary/40 transition-all rounded-t-sm relative group/bar">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover/bar:opacity-100 transition-opacity whitespace-nowrap">$40k</div>
+</div>
+<div class="w-full h-[65%] bg-primary/20 hover:bg-primary/40 transition-all rounded-t-sm relative group/bar">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover/bar:opacity-100 transition-opacity whitespace-nowrap">$65k</div>
+</div>
+<div class="w-full h-[45%] bg-primary/20 hover:bg-primary/40 transition-all rounded-t-sm relative group/bar"></div>
+<div class="w-full h-[80%] bg-primary hover:bg-blue-400 transition-all rounded-t-sm shadow-[0_0_15px_rgba(43,108,238,0.4)] relative group/bar">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-[10px] py-1 px-2 rounded opacity-100 transition-opacity whitespace-nowrap">$80k</div>
+</div>
+<div class="w-full h-[60%] bg-primary/20 hover:bg-primary/40 transition-all rounded-t-sm"></div>
+<div class="w-full h-[75%] bg-primary/20 hover:bg-primary/40 transition-all rounded-t-sm"></div>
+<div class="w-full h-[50%] bg-primary/20 hover:bg-primary/40 transition-all rounded-t-sm"></div>
+</div>
+</div>
+<!-- Right Stats Card -->
+<div class="bg-surface-dark border border-white/5 rounded-xl p-6 flex flex-col gap-6">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<div class="h-2 w-2 rounded-full bg-purple-500"></div>
+<span class="text-sm text-slate-400">Marketing Spend</span>
+</div>
+<div class="text-2xl font-bold text-white">$12.450</div>
+<div class="text-xs text-red-400 mt-1 flex items-center">
+<span class="material-symbols-outlined text-sm mr-1">trending_down</span>
+                                            Geçen aya göre -%2,4
+                                        </div>
+</div>
+<div class="w-full h-px bg-white/5"></div>
+<div>
+<div class="flex items-center gap-2 mb-2">
+<div class="h-2 w-2 rounded-full bg-blue-500"></div>
+<span class="text-sm text-slate-400">Net Profit</span>
+</div>
+<div class="text-2xl font-bold text-white">$84.200</div>
+<div class="text-xs text-green-400 mt-1 flex items-center">
+<span class="material-symbols-outlined text-sm mr-1">trending_up</span>
+                                            Geçen aya göre +%14
+                                        </div>
+</div>
+<div class="mt-auto">
+<button class="w-full py-2 bg-white/5 hover:bg-white/10 rounded text-xs text-white font-medium transition-colors">Raporu Görüntüle</button>
+</div>
+</div>
+</div>
+<!-- Recent Transactions Table -->
+<div class="bg-surface-dark border border-white/5 rounded-xl overflow-hidden">
+<div class="px-6 py-4 border-b border-white/5 flex justify-between items-center">
+<h4 class="text-white font-medium text-sm">Son İşlemler</h4>
+<span class="material-symbols-outlined text-slate-500 text-sm cursor-pointer hover:text-white">more_horiz</span>
+</div>
+<div class="divide-y divide-white/5">
+<!-- Row 1 -->
+<div class="px-6 py-4 flex items-center justify-between hover:bg-white/[0.02] transition-colors">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-500">
+<span class="material-symbols-outlined text-sm">bolt</span>
+</div>
+<div>
+<div class="text-white text-sm font-medium">Stripe Ödemesi</div>
+<div class="text-slate-500 text-xs">Bugün, 14:34</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-white text-sm font-medium">+$2,400.00</div>
+<div class="text-green-500 text-xs">Tamamlandı</div>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="px-6 py-4 flex items-center justify-between hover:bg-white/[0.02] transition-colors">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-500">
+<span class="material-symbols-outlined text-sm">cloud_sync</span>
+</div>
+<div>
+<div class="text-white text-sm font-medium">Bulut Sunucu Faturası</div>
+<div class="text-slate-500 text-xs">Dün, 10:00</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-white text-sm font-medium">-$120.50</div>
+<div class="text-slate-500 text-xs">İşleniyor</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Partners / Social Proof Strip -->
+<section class="border-t border-white/5 bg-[#0f1116] py-10">
+<div class="container mx-auto px-4 text-center">
+<p class="text-slate-500 text-sm font-medium mb-8 tracking-wider uppercase">Sektör liderlerinin tercihi</p>
+<div class="flex flex-wrap justify-center gap-12 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+<!-- Simple Text Logos for Placeholder -->
+<div class="text-xl font-bold text-white flex items-center gap-2"><span class="material-symbols-outlined">diamond</span> ACME Corp</div>
+<div class="text-xl font-bold text-white flex items-center gap-2"><span class="material-symbols-outlined">polymer</span> Vertex</div>
+<div class="text-xl font-bold text-white flex items-center gap-2"><span class="material-symbols-outlined">rocket_launch</span> StarSystem</div>
+<div class="text-xl font-bold text-white flex items-center gap-2"><span class="material-symbols-outlined">api</span> TechFlow</div>
+<div class="text-xl font-bold text-white flex items-center gap-2"><span class="material-symbols-outlined">blur_on</span> Nexus</div>
+</div>
+</div>
+</section>
+<style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes fade-in-up {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fade-in-up 0.8s ease-out forwards;
+        }
+    </style>
+</body></html>

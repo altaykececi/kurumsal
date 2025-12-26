@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Aksan Yazılım - Kurumsal CRM &amp; ERP</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"
+    rel="stylesheet" />
+  <!-- Material Symbols -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <!-- Tailwind CSS with Config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#3b82f6",
+            "primary-light": "#60a5fa",
+            "primary-dark": "#1d4ed8",
+            "background-light": "#f8fafc",
+            "background-dark": "#0f172a",
+             "accent-purple": "#818cf8",
+             "accent-blue": "#38bdf8",
+             "soft-orange": "#f97316",
+             "soft-orange-dark": "#ea580c",
+             "text-soft": "#f1f5f9",
+             "text-muted": "#94a3b8",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          backgroundImage: {
+            'hero-glow': "radial-gradient(circle at 50% 0%, rgba(43, 108, 238, 0.15) 0%, rgba(16, 22, 34, 0) 70%)",
+            'noise': "url('https://grainy-gradients.vercel.app/noise.svg')",
+          },
+          boxShadow: {
+            'glow-primary': '0 0 40px -10px rgba(43, 108, 238, 0.3)',
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    /* Custom noise overlay since external SVG might be flaky, fallback to CSS logic if needed, 
+           but here we use a widely available pattern or simple transparency */
+    .bg-noise {
+      opacity: 0.03;
+      pointer-events: none;
+    }
+
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Glass effect */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Perspective for 3D effect */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+
+    /* Smooth transitions */
+    * {
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Animated Hero Glow */
+    .bg-hero-glow {
+      background-image: radial-gradient(circle at 50% 0%, rgb(255 0 0 / 15%) 0%, rgba(11, 14, 20, 0) 70%);
+      animation: heroGlowAnimation 12s linear infinite;
+      transition: background-image 0.5s ease-in-out;
+    }
+
+    @keyframes heroGlowAnimation {
+      0% {
+        background-image: radial-gradient(circle at 50% 0%, rgb(255 0 0 / 15%) 0%, rgba(11, 14, 20, 0) 70%);
+      }
+      8.33% {
+        background-image: radial-gradient(circle at 50% 0%, rgb(255 100 0 / 15%) 0%, rgba(11, 14, 20, 0) 70%);
+      }
+      16.66% {
+        background-image: radial-gradient(circle at 50% 0%, rgb(255 165 0 / 15%) 0%, rgba(11, 14, 20, 0) 70%);
+      }
+      25% {
+        background-image: radial-gradient(circle at 50% 0%, rgb(255 180 100 / 15%) 0%, rgba(11, 14, 20, 0) 70%);
+      }
+      33.33% {
+        background-image: radial-gradient(circle at 50% 0%, rgb(255 192 203 / 15%) 0%, rgba(11, 14, 20, 0) 70%);
+      }
+      41.66% {
+        background-image: radial-gradient(circle at 50% 0%, rgb(255 150 180 / 15%) 0%, rgba(11, 14, 20, 0) 70%);
+      }
+      50% {
+        background-image: radial-gradient(circle at 50% 0%, rgb(255 20 147 / 15%) 0%, rgba(11, 14, 20, 0) 70%);
+      }
+      58.33% {
+        background-image: radial-gradient(circle at 50% 0%, rgb(240 20 100 / 15%) 0%, rgba(11, 14, 20, 0) 70%);
+      }
+      66.66% {
+        background-image: radial-gradient(circle at 50% 0%, rgb(220 20 60 / 15%) 0%, rgba(11, 14, 20, 0) 70%);
+      }
+      75% {
+        background-image: radial-gradient(circle at 50% 0%, rgb(240 50 40 / 15%) 0%, rgba(11, 14, 20, 0) 70%);
+      }
+      83.33% {
+        background-image: radial-gradient(circle at 50% 0%, rgb(255 69 0 / 15%) 0%, rgba(11, 14, 20, 0) 70%);
+      }
+      91.66% {
+        background-image: radial-gradient(circle at 50% 0%, rgb(255 30 0 / 15%) 0%, rgba(11, 14, 20, 0) 70%);
+      }
+      100% {
+        background-image: radial-gradient(circle at 50% 0%, rgb(255 0 0 / 15%) 0%, rgba(11, 14, 20, 0) 70%);
+      }
+    }
+  </style>
+</head>
+
+<body
+  class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden antialiased selection:bg-primary selection:text-white">
+  <!-- Main Wrapper -->
+  <div class="relative flex min-h-screen flex-col">
+    <!-- Background Elements -->
+    <div class="fixed inset-0 z-0 bg-background-dark"></div>
+    <!-- Hero Glow Gradient -->
+    <div class="fixed inset-0 z-0 bg-hero-glow pointer-events-none"></div>
+    <!-- Noise Texture -->
+    <div class="fixed inset-0 z-0 bg-noise bg-repeat pointer-events-none"
+      style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAMub1T6cxcoNQX6AZhMpNXO3v19Lz8BAjzSjO375__ykv2NTzkeN4UuVQhuTy64wBMP9nnHBbqHELRHEgzU_0WGRI3SJfca-NxeN9cJRl6lUGSby97sH2qVrt4YPkRi79jALXQwM5uqQSCV0hhdtw7OETR3jME44AvsPcwe7N5TkPs5FY6kPVmVhWMg_5pdeAklxQeE4Vs_FgFajcA6qAJu_NhazZHPflslDUQvbJE4qLGo7PpjoGflLJmxhQIcDaFo4E2I8P5W76A');">
+    </div>
+    <!-- Abstract 3D Shapes (Simulated via Gradients/Images) -->
+    <div
+      class="absolute top-[-10%] right-[-5%] z-0 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] opacity-40 animate-pulse"
+      style="animation-duration: 4s;"></div>
+    <div
+      class="absolute top-[20%] left-[-10%] z-0 w-[500px] h-[500px] bg-accent-purple/10 rounded-full blur-[100px] opacity-30">
+    </div>
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 w-full border-b border-white/5 bg-[#101622]/80 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-8">
+        <div class="flex items-center gap-2">
+          <div class="flex size-8 items-center justify-center rounded-lg bg-primary/20 text-primary">
+            <span class="material-symbols-outlined" style="font-size: 24px;">grid_view</span>
+          </div>
+          <span class="text-lg font-bold tracking-tight text-white">Aksan Yazılım</span>
+        </div>
+        <nav class="hidden md:flex items-center gap-8">
+          <a class="text-sm font-medium text-slate-300 hover:text-white transition-colors" href="#">Çözümler</a>
+          <a class="text-sm font-medium text-slate-300 hover:text-white transition-colors" href="#">Platform</a>
+          <a class="text-sm font-medium text-slate-300 hover:text-white transition-colors" href="#">Kurumsal</a>
+          <a class="text-sm font-medium text-slate-300 hover:text-white transition-colors" href="#">Kaynaklar</a>
+        </nav>
+        <div class="flex items-center gap-4">
+          <a class="hidden sm:block text-sm font-medium text-white hover:text-primary transition-colors" href="#">Giriş
+            Yap</a>
+          <button
+            class="flex items-center justify-center rounded-full bg-white/10 px-5 py-2 text-sm font-bold text-white transition-all hover:bg-white/20 border border-white/5 hover:border-white/10">
+            <span class="truncate">Hemen Başlayın</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <!-- Hero Section -->
+    <main class="relative z-10 flex min-h-screen flex-col justify-center py-20 lg:py-32 px-4 sm:px-6 lg:px-8">
+      <!-- Background Image -->
+      <div class="absolute inset-0 z-0 overflow-hidden">
+        <div
+          class="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-[60s] hover:scale-105"
+          style="background-image: url('img/LightBoxBackground2020.jpg');"></div>
+        <!-- Dark Overlay for text readability -->
+        <div class="absolute inset-0 bg-black/60"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-transparent"></div>
+      </div>
+
+      <div class="relative z-10 mx-auto max-w-7xl w-full space-y-16">
+
+        <!-- Headline -->
+        <div class="space-y-5 text-center">
+          <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.1] tracking-tight drop-shadow-2xl">
+            Your next great app starts here.
+          </h1>
+          <p class="text-xl sm:text-2xl text-slate-300 leading-relaxed font-light">
+            Explore our product line by category...
+          </p>
+        </div>
+
+        <!-- Laptop with Dashboard in Center -->
+        <div class="relative flex items-center justify-center my-16 lg:my-24">
+          <div class="relative z-20 w-full max-w-5xl transform hover:scale-[1.02] transition-transform duration-500">
+            <!-- Laptop Frame -->
+            <div class="relative mx-auto shadow-2xl" style="aspect-ratio: 16/10;">
+              <!-- Laptop Screen -->
+              <div class="relative rounded-t-2xl bg-slate-800 shadow-2xl overflow-hidden border-8 border-slate-900" style="border-bottom: none;">
+                <!-- Browser Bar -->
+                <div class="flex h-10 items-center gap-2 border-b border-slate-700 bg-slate-900 px-4">
+                  <div class="h-3 w-3 rounded-full bg-red-500"></div>
+                  <div class="h-3 w-3 rounded-full bg-yellow-500"></div>
+                  <div class="h-3 w-3 rounded-full bg-green-500"></div>
+                  <div class="mx-auto h-5 w-1/3 min-w-[200px] rounded-md bg-slate-800 border border-slate-700"></div>
+                </div>
+                <!-- Dashboard Content -->
+                <div class="relative h-full bg-gradient-to-br from-purple-900 via-purple-800 to-blue-900 p-6">
+                  <div class="grid grid-cols-12 gap-4 h-full">
+                    <!-- Sidebar -->
+                    <div class="hidden md:block col-span-2 rounded-lg bg-slate-800/50 border border-slate-700/50 p-4">
+                      <div class="space-y-3">
+                        <div class="h-8 w-8 rounded-full bg-white/20"></div>
+                        <div class="h-2 w-16 rounded bg-white/30"></div>
+                        <div class="mt-8 space-y-4">
+                          <div class="h-2 w-full rounded bg-white/20"></div>
+                          <div class="h-2 w-3/4 rounded bg-white/20"></div>
+                          <div class="h-2 w-5/6 rounded bg-white/20"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Main Content -->
+                    <div class="col-span-12 md:col-span-10 flex flex-col gap-4">
+                      <!-- Stats -->
+                      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="rounded-lg bg-white/10 backdrop-blur-sm border border-white/20 p-4">
+                          <div class="text-xs text-white/70 mb-1">Toplam Ciro</div>
+                          <div class="text-xl font-bold text-white">$4,231,890</div>
+                        </div>
+                        <div class="rounded-lg bg-white/10 backdrop-blur-sm border border-white/20 p-4">
+                          <div class="text-xs text-white/70 mb-1">Aktif Kullanıcı</div>
+                          <div class="text-xl font-bold text-white">84,392</div>
+                        </div>
+                        <div class="rounded-lg bg-white/10 backdrop-blur-sm border border-white/20 p-4">
+                          <div class="text-xs text-white/70 mb-1">Satış Hızı</div>
+                          <div class="text-xl font-bold text-white">12.4s</div>
+                        </div>
+                      </div>
+                      <!-- Chart Area -->
+                      <div class="flex-1 rounded-lg bg-white/10 backdrop-blur-sm border border-white/20 p-4">
+                        <div class="h-full flex items-center justify-center">
+                          <div class="text-white/50 text-sm">Dashboard Preview</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Laptop Base -->
+              <div class="relative h-4 bg-slate-900 rounded-b-2xl shadow-2xl">
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-1 bg-slate-800 rounded-b-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Categories Icons Around Laptop -->
+        <div class="relative mt-12 lg:mt-16">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 max-w-6xl mx-auto">
+
+            <!-- OVIS ERP -->
+            <div class="group flex flex-col items-center gap-4 p-8 rounded-xl hover:bg-white/5 transition-all duration-300 cursor-pointer hover:scale-105 bg-white/3 backdrop-blur-sm border border-white/10 hover:border-soft-orange/30">
+              <div class="flex-shrink-0 w-20 h-20 flex items-center justify-center rounded-xl bg-soft-orange/20 group-hover:bg-soft-orange/30 transition-colors">
+                <span class="material-symbols-outlined text-soft-orange" style="font-size: 48px;">business_center</span>
+              </div>
+              <div class="flex-1 min-w-0 text-center">
+                <h3 class="text-lg font-bold text-white group-hover:text-soft-orange transition-colors">OVIS ERP</h3>
+              </div>
+            </div>
+            <!-- OVIS CRM -->
+            <div class="group flex flex-col items-center gap-4 p-8 rounded-xl hover:bg-white/5 transition-all duration-300 cursor-pointer hover:scale-105 bg-white/3 backdrop-blur-sm border border-white/10 hover:border-soft-orange/30">
+              <div class="flex-shrink-0 w-20 h-20 flex items-center justify-center rounded-xl bg-soft-orange/20 group-hover:bg-soft-orange/30 transition-colors">
+                <span class="material-symbols-outlined text-soft-orange" style="font-size: 48px;">people</span>
+              </div>
+              <div class="flex-1 min-w-0 text-center">
+                <h3 class="text-lg font-bold text-white group-hover:text-soft-orange transition-colors">OVIS CRM</h3>
+              </div>
+            </div>
+            <!-- OVIS ÖN MUHASEBE -->
+            <div class="group flex flex-col items-center gap-4 p-8 rounded-xl hover:bg-white/5 transition-all duration-300 cursor-pointer hover:scale-105 bg-white/3 backdrop-blur-sm border border-white/10 hover:border-soft-orange/30">
+              <div class="flex-shrink-0 w-20 h-20 flex items-center justify-center rounded-xl bg-soft-orange/20 group-hover:bg-soft-orange/30 transition-colors">
+                <span class="material-symbols-outlined text-soft-orange" style="font-size: 48px;">account_balance</span>
+              </div>
+              <div class="flex-1 min-w-0 text-center">
+                <h3 class="text-lg font-bold text-white group-hover:text-soft-orange transition-colors">OVIS ÖN MUHASEBE</h3>
+              </div>
+            </div>
+            <!-- OVIS ŞANTİYE YÖNETİMİ -->
+            <div class="group flex flex-col items-center gap-4 p-8 rounded-xl hover:bg-white/5 transition-all duration-300 cursor-pointer hover:scale-105 bg-white/3 backdrop-blur-sm border border-white/10 hover:border-soft-orange/30">
+              <div class="flex-shrink-0 w-20 h-20 flex items-center justify-center rounded-xl bg-soft-orange/20 group-hover:bg-soft-orange/30 transition-colors">
+                <span class="material-symbols-outlined text-soft-orange" style="font-size: 48px;">construction</span>
+              </div>
+              <div class="flex-1 min-w-0 text-center">
+                <h3 class="text-lg font-bold text-white group-hover:text-soft-orange transition-colors">OVIS ŞANTİYE YÖNETİMİ</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="mt-16 pt-10 text-center">
+          <p class="text-lg text-slate-300 mb-6 leading-relaxed">
+            Or download our free 30-day trial<br class="hidden sm:block" />
+            <span class="text-white font-medium">to experience the DevExpress difference today.</span>
+          </p>
+          <button class="group inline-flex items-center justify-center rounded-xl bg-soft-orange px-10 py-4 text-lg font-bold text-white transition-all hover:bg-soft-orange-dark shadow-lg hover:shadow-xl hover:scale-105 transform duration-300">
+            <span>FREE 30-DAY TRIAL</span>
+            <span class="material-symbols-outlined ml-3 transition-transform group-hover:translate-x-1" style="font-size: 24px;">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/5 bg-[#0B0E14] pt-16 pb-8">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+          <div class="col-span-2 lg:col-span-2">
+            <div class="flex items-center gap-2 mb-4">
+              <div class="flex size-6 items-center justify-center rounded bg-primary/20 text-primary">
+                <span class="material-symbols-outlined" style="font-size: 18px;">grid_view</span>
+              </div>
+              <span class="text-lg font-bold text-white">Aksan Yazılım</span>
+            </div>
+            <p class="text-sm text-slate-500 max-w-xs leading-relaxed"> Modern iş süreçleri için kurumsal standart.
+              Güvenli, ölçeklenebilir ve akıllı. </p>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold text-white mb-4">Ürün</h4>
+            <ul class="space-y-3 text-sm text-slate-400">
+              <li>
+                <a class="hover:text-primary transition-colors" href="#">Özellikler</a>
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#">Entegrasyonlar</a>
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#">Kurumsal</a>
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#">Çözümler</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold text-white mb-4">Şirket</h4>
+            <ul class="space-y-3 text-sm text-slate-400">
+              <li>
+                <a class="hover:text-primary transition-colors" href="#">Hakkımızda</a>
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#">Kariyer</a>
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#">Blog</a>
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#">İletişim</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold text-white mb-4">Yasal</h4>
+            <ul class="space-y-3 text-sm text-slate-400">
+              <li>
+                <a class="hover:text-primary transition-colors" href="#">Gizlilik</a>
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#">Şartlar</a>
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#">Güvenlik</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p class="text-sm text-slate-600">© 2024 Aksan Yazılım. Tüm hakları saklıdır.</p>
+          <div class="flex gap-6">
+            <a class="text-slate-500 hover:text-white transition-colors" href="#">
+              <span class="sr-only">Twitter</span>
+              <!-- Using Material Symbol as placeholder for social icons -->
+              <span class="material-symbols-outlined" style="font-size: 20px;">public</span>
+            </a>
+            <a class="text-slate-500 hover:text-white transition-colors" href="#">
+              <span class="sr-only">LinkedIn</span>
+              <span class="material-symbols-outlined" style="font-size: 20px;">work</span>
+            </a>
+            <a class="text-slate-500 hover:text-white transition-colors" href="#">
+              <span class="sr-only">GitHub</span>
+              <span class="material-symbols-outlined" style="font-size: 20px;">code</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+
+</html>undefined</body>undefined
+
+</html>
